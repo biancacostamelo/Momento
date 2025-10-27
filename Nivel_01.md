@@ -1,71 +1,73 @@
 # Relatório Empresa Momento
-## Nível 01: Conhecendo a Empresa
-### Descrição: Relatório geral sobre a empresa momento para conhecer mais sobre a compania
 
-1: Funcionários que temos ao total na empresa: 24
+## 1. Conhecendo a Empresa
+**Descrição:** Relatório geral sobre a empresa Momento, apresentando visão sobre estrutura, departamentos, escritórios e equipe.
 
-2: Funcionários que trabalham no Departamento de Tecnologia: 6
+### 1.1 Informações Gerais
+- **Total de funcionários:** 24  
+- **Funcionários no Departamento de Tecnologia:** 6  
+- **Total de departamentos:** 7  
+  - Tecnologia  
+  - Recursos Humanos  
+  - Dados  
+  - Executivo  
+  - Vendas  
+  - Marketing  
+  - Financeiro  
+- **Total de escritórios:** 4  
+  - Países: IRE, ENG, USA, EQU
 
-3: Liste todos os departamentos que existem na empresa. Quantos são?: 
+### 1.2 Metodologia
+Foram utilizados métodos como `find`, `$group` e `$sum` para realizar consultas no MongoDB, garantindo a apuração precisa das informações.
 
-    'Tecnologia',
-    'Recursos Humanos',
-    'Dados',
-    'Executivo',
-    'Vendas',
-    'Marketing',
-    'Financeiro'
-total: 7
+### 1.3 Scripts Utilizados
 
-4: Quantos escritórios a Momento possui? Em quais países?
+**Inserção de funcionário:**
+```js
+db.funcionarios.insertOne({
+  "nome": "Bianca Costa de Melo",
+  "salario": 2000,
+  "departamento": ObjectId('85992103f9b3e0b3b3c1fe74'),
+  "cargo": "Desenvolvedora",
+  "escritorio": "São Paulo",
+  "dataAdmissao": "2026-01-01",
+  "email": "bianca.costamelo1@gmail.com"
+})
+```
 
-    'IRE',
-    'ENG',
-    'USA',
-    'EQU'
-total: 4
-
-### Metodologia: 
-Foram utiliazados métodos como: find, $group e $sum para fazer as consultas no mongoBD.
-
-### Informações:
-Scripts usados:
-
-1
+**Contagem de funcionários total:**
 ```js
 db.funcionarios.countDocuments()
 ```
-2
+
+**Contagem de funcionários por departamento:**
 ```js
 db.funcionarios.find({departamento: ObjectId("85992103f9b3e0b3b3c1fe74")}).count()
 ```
-3
+
+**Listagem de departamentos:**
 ```js
 db.departamentos.aggregate([
   { $project: { _id: 0, nome: 1 } },
-  { 
-    $group: {
+  { $group: {
       _id: null,
       nomes: { $push: "$nome" },
       total: { $sum: 1 }
-    }
-  }
+  }}
 ])
-
 ```
-4
+
+**Listagem de escritórios por país:**
 ```js
 db.escritorios.aggregate([
   { $project: { _id: 0, pais: 1 } },
-  { 
-    $group: {
+  { $group: {
       _id: null,
       nomes: { $push: "$pais" },
       total: { $sum: 1 }
-    }
-  }
+  }}
 ])
 ```
 
-### Conclusão: 
-A empresa é de pequeno porte, pois tem 24 funcionários e apenas 7 departamentos. Porém, existem vários escritórios no mundo, então podemos concluir que a compania consegue crescer, apesar de poucos funcionários.
+### 1.4 Conclusão
+A empresa Momento é de pequeno porte, com 24 funcionários distribuídos em 7 departamentos. Apesar do número reduzido de colaboradores, possui escritórios em diversos países, demonstrando capacidade de expansão internacional e potencial de crescimento futuro.
